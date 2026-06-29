@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('VMall - 商品管理')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container">
+    <div class="admin-layout">
+        <div class="admin-sidebar">
+            <a href="/admin">控制台</a>
+            <a href="/admin/products" class="active">商品管理</a>
+            <a href="/admin/orders">订单管理</a>
+        </div>
+        <div class="admin-content">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+                <h2>商品管理</h2>
+                <a href="/admin/products/add" class="btn btn-primary">新增商品</a>
+            </div>
+
+            <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+
+            <div class="card">
+                <table>
+                    <thead>
+                        <tr><th>ID</th><th>名称</th><th>分类</th><th>价格</th><th>库存</th><th>操作</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="p : ${products}">
+                            <td th:text="${p.id}">1</td>
+                            <td th:text="${p.name}">商品</td>
+                            <td th:text="${p.category?.name}">-</td>
+                            <td th:text="'¥' + ${#numbers.formatDecimal(p.price, 1, 2)}">¥0.00</td>
+                            <td th:text="${p.stock}">0</td>
+                            <td>
+                                <a th:href="@{/admin/products/edit/{id}(id=${p.id})}" class="btn btn-outline btn-sm">编辑</a>
+                                <form method="post" th:action="@{/admin/products/delete/{id}(id=${p.id})}" style="display:inline" onsubmit="return confirm('确定删除该商品？')">
+                                    <button type="submit" class="btn btn-danger btn-sm">删除</button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

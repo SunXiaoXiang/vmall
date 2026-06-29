@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title}">VMall</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<nav th:fragment="navbar">
+    <div class="navbar">
+        <a href="/" class="logo">VMall</a>
+        <div class="nav-links">
+            <a href="/">首页</a>
+            <a href="/products">全部商品</a>
+            <th:block th:if="${currentUser != null}">
+                <a href="/cart">购物车<span th:if="${cartCount > 0}" class="cart-badge" th:text="${cartCount}"></span></a>
+                <a href="/orders">我的订单</a>
+                <a th:if="${currentUser.role.name() == 'ADMIN'}" href="/admin">后台管理</a>
+                <span th:text="${currentUser.username}" style="color:#1677ff"></span>
+                <a href="/logout">退出</a>
+            </th:block>
+            <th:block th:if="${currentUser == null}">
+                <a href="/login">登录</a>
+                <a href="/register">注册</a>
+            </th:block>
+        </div>
+    </div>
+</nav>
+
+<footer th:fragment="footer">
+    <div class="footer">&copy; 2026 VMall - Powered by Spring Boot</div>
+</footer>
+
+</html>

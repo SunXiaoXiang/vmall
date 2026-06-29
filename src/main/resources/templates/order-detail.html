@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('VMall - 订单详情')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container">
+    <h2 style="margin-bottom:20px">订单详情</h2>
+
+    <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid #f0f0f0">
+            <div>
+                <span style="font-size:18px;font-weight:600">订单 #<span th:text="${order.id}">1</span></span>
+                <span style="color:#999;font-size:14px;margin-left:12px" th:text="${#temporals.format(order.createTime, 'yyyy-MM-dd HH:mm:ss')}">2026-01-01</span>
+            </div>
+            <span class="status-badge" style="font-size:14px;padding:4px 16px" th:classappend="'status-' + ${order.status.name()}" th:text="${order.status.name()}">PENDING</span>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>商品</th>
+                    <th>单价</th>
+                    <th>数量</th>
+                    <th>小计</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="item : ${order.items}">
+                    <td>
+                        <a th:href="@{/products/{id}(id=${item.product.id})}" th:text="${item.product.name}">商品名</a>
+                    </td>
+                    <td th:text="'¥' + ${#numbers.formatDecimal(item.price, 1, 2)}">¥0.00</td>
+                    <td th:text="${item.quantity}">1</td>
+                    <td style="color:#ff4d4f;font-weight:600" th:text="'¥' + ${#numbers.formatDecimal(item.price * item.quantity, 1, 2)}">¥0.00</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div style="text-align:right;margin-top:20px;padding-top:20px;border-top:2px solid #f0f0f0">
+            <span style="font-size:20px">总计: <span style="color:#ff4d4f;font-weight:700;font-size:28px" th:text="'¥' + ${#numbers.formatDecimal(order.totalAmount, 1, 2)}">¥0.00</span></span>
+        </div>
+    </div>
+
+    <div style="margin-top:16px">
+        <a href="/orders" class="btn btn-outline">&larr; 返回订单列表</a>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

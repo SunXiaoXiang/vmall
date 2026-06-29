@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('VMall - 首页')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container">
+    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+
+    <h2 style="margin-bottom:20px">热门商品</h2>
+
+    <div class="product-grid">
+        <div class="product-card" th:each="product : ${products}">
+            <a th:href="@{/products/{id}(id=${product.id})}">
+                <div class="img-wrap" th:text="${product.name.substring(0,1)}"></div>
+                <div class="info">
+                    <h3 th:text="${product.name}">商品名称</h3>
+                    <div class="price" th:text="'¥' + ${#numbers.formatDecimal(product.price, 1, 2)}">¥0.00</div>
+                    <div class="meta">
+                        <span th:text="${product.category?.name}">分类</span>
+                        <span> | 库存: <span th:text="${product.stock}">0</span></span>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

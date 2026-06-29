@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('VMall - 购物车')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container">
+    <h2 style="margin-bottom:20px">购物车</h2>
+
+    <div class="card" th:if="${!#lists.isEmpty(cartItems)}">
+        <table>
+            <thead>
+                <tr>
+                    <th>商品</th>
+                    <th>单价</th>
+                    <th>数量</th>
+                    <th>小计</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="item : ${cartItems}">
+                    <td>
+                        <a th:href="@{/products/{id}(id=${item.product.id})}" th:text="${item.product.name}">商品名</a>
+                    </td>
+                    <td th:text="'¥' + ${#numbers.formatDecimal(item.product.price, 1, 2)}">¥0.00</td>
+                    <td>
+                        <form method="post" action="/cart/update" style="display:flex;align-items:center;gap:4px">
+                            <input type="hidden" name="cartItemId" th:value="${item.id}">
+                            <input type="number" name="quantity" th:value="${item.quantity}" min="1" style="width:60px;padding:4px;border:1px solid #d9d9d9;border-radius:4px;text-align:center">
+                            <button type="submit" class="btn btn-outline btn-sm">更新</button>
+                        </form>
+                    </td>
+                    <td th:text="'¥' + ${#numbers.formatDecimal(item.product.price * item.quantity, 1, 2)}" style="color:#ff4d4f;font-weight:700">¥0.00</td>
+                    <td>
+                        <form method="post" action="/cart/remove" style="display:inline">
+                            <input type="hidden" name="cartItemId" th:value="${item.id}">
+                            <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('确定删除？')">删除</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:20px;border-top:2px solid #f0f0f0">
+            <span style="font-size:18px">总计: <span style="color:#ff4d4f;font-weight:700;font-size:24px" th:text="'¥' + ${#numbers.formatDecimal(totalAmount, 1, 2)}">¥0.00</span></span>
+            <form method="post" action="/orders/create">
+                <button type="submit" class="btn btn-primary" style="font-size:16px;padding:12px 32px">提交订单</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="card" th:if="${#lists.isEmpty(cartItems)}" style="text-align:center;padding:60px">
+        <p style="color:#999;font-size:16px">购物车为空</p>
+        <a href="/products" class="btn btn-primary" style="margin-top:16px">去购物</a>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,105 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f5f5f5; color: #333; }
+a { color: #1677ff; text-decoration: none; }
+a:hover { color: #4096ff; }
+
+/* Navbar */
+.navbar { background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 0 24px; height: 56px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+.navbar .logo { font-size: 20px; font-weight: 700; color: #1677ff; }
+.navbar .nav-links { display: flex; gap: 24px; align-items: center; }
+.navbar .nav-links a { color: #555; font-size: 14px; }
+.navbar .nav-links a:hover { color: #1677ff; }
+.cart-badge { background: #ff4d4f; color: #fff; border-radius: 10px; padding: 1px 6px; font-size: 12px; margin-left: 4px; }
+
+/* Container */
+.container { max-width: 1200px; margin: 24px auto; padding: 0 24px; }
+
+/* Cards */
+.card { background: #fff; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); padding: 20px; margin-bottom: 16px; }
+
+/* Product Grid */
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+.product-card { background: #fff; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); overflow: hidden; transition: box-shadow 0.3s; }
+.product-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.12); }
+.product-card .img-wrap { height: 200px; background: #f0f0f0; display: flex; align-items: center; justify-content: center; font-size: 48px; }
+.product-card .info { padding: 16px; }
+.product-card .info h3 { font-size: 16px; margin-bottom: 8px; }
+.product-card .info .price { color: #ff4d4f; font-size: 18px; font-weight: 700; }
+.product-card .info .meta { color: #999; font-size: 13px; margin-top: 4px; }
+
+/* Buttons */
+.btn { display: inline-block; padding: 8px 20px; border: none; border-radius: 4px; font-size: 14px; cursor: pointer; text-align: center; transition: all 0.3s; }
+.btn-primary { background: #1677ff; color: #fff; }
+.btn-primary:hover { background: #4096ff; color: #fff; }
+.btn-danger { background: #ff4d4f; color: #fff; }
+.btn-danger:hover { background: #ff7875; color: #fff; }
+.btn-outline { background: #fff; border: 1px solid #d9d9d9; color: #333; }
+.btn-outline:hover { border-color: #1677ff; color: #1677ff; }
+.btn-sm { padding: 4px 12px; font-size: 13px; }
+
+/* Forms */
+.form-group { margin-bottom: 16px; }
+.form-group label { display: block; margin-bottom: 6px; color: #555; font-size: 14px; }
+.form-group input, .form-group select, .form-group textarea { width: 100%; padding: 8px 12px; border: 1px solid #d9d9d9; border-radius: 4px; font-size: 14px; }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #1677ff; box-shadow: 0 0 0 2px rgba(22,119,255,0.1); }
+
+/* Auth pages */
+.auth-card { background: #fff; border-radius: 8px; box-shadow: 0 2px 12px rgba(0,0,0,0.1); padding: 40px; max-width: 400px; margin: 80px auto; }
+.auth-card h2 { text-align: center; margin-bottom: 24px; }
+.auth-card .btn { width: 100%; }
+.auth-card .links { text-align: center; margin-top: 16px; font-size: 14px; }
+
+/* Alert */
+.alert { padding: 10px 16px; border-radius: 4px; margin-bottom: 16px; font-size: 14px; }
+.alert-success { background: #f6ffed; border: 1px solid #b7eb8f; color: #52c41a; }
+.alert-error { background: #fff2f0; border: 1px solid #ffccc7; color: #ff4d4f; }
+
+/* Category filter */
+.category-filter { display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+.category-filter a { padding: 6px 16px; border-radius: 20px; background: #fff; border: 1px solid #d9d9d9; color: #555; font-size: 14px; }
+.category-filter a:hover, .category-filter a.active { background: #1677ff; color: #fff; border-color: #1677ff; }
+
+/* Table */
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid #f0f0f0; font-size: 14px; }
+th { background: #fafafa; font-weight: 600; }
+
+/* Status badge */
+.status-badge { padding: 2px 10px; border-radius: 10px; font-size: 12px; }
+.status-PENDING { background: #fffbe6; color: #d48806; }
+.status-PAID { background: #e6f4ff; color: #1677ff; }
+.status-SHIPPED { background: #f6ffed; color: #52c41a; }
+.status-COMPLETED { background: #f0f0f0; color: #666; }
+
+/* Detail page */
+.detail-layout { display: flex; gap: 40px; }
+.detail-img { width: 400px; height: 400px; background: #f0f0f0; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 80px; flex-shrink: 0; }
+.detail-info h1 { font-size: 24px; margin-bottom: 12px; }
+.detail-info .price { color: #ff4d4f; font-size: 28px; font-weight: 700; margin-bottom: 16px; }
+.detail-info .desc { color: #666; line-height: 1.8; margin-bottom: 24px; }
+.detail-info .stock { color: #999; margin-bottom: 24px; }
+
+/* Quantity control */
+.qty-control { display: flex; align-items: center; gap: 8px; }
+.qty-control button { width: 32px; height: 32px; border: 1px solid #d9d9d9; background: #fff; cursor: pointer; border-radius: 4px; font-size: 16px; }
+.qty-control input { width: 60px; height: 32px; text-align: center; border: 1px solid #d9d9d9; border-radius: 4px; }
+
+/* Footer */
+.footer { text-align: center; padding: 32px; color: #999; font-size: 13px; margin-top: 40px; }
+
+/* Search bar */
+.search-bar { display: flex; gap: 8px; margin-bottom: 20px; }
+.search-bar input { flex: 1; max-width: 400px; }
+
+/* Admin sidebar */
+.admin-layout { display: flex; gap: 24px; }
+.admin-sidebar { width: 200px; flex-shrink: 0; }
+.admin-sidebar a { display: block; padding: 10px 16px; border-radius: 4px; color: #555; margin-bottom: 4px; }
+.admin-sidebar a:hover, .admin-sidebar a.active { background: #e6f4ff; color: #1677ff; }
+.admin-content { flex: 1; }
+
+/* Stats */
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+.stat-card { background: #fff; border-radius: 8px; padding: 24px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+.stat-card .number { font-size: 32px; font-weight: 700; color: #1677ff; }
+.stat-card .label { color: #999; font-size: 14px; margin-top: 4px; }

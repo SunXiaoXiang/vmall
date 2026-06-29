@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('VMall - 我的订单')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container">
+    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+
+    <h2 style="margin-bottom:20px">我的订单</h2>
+
+    <div th:if="${!#lists.isEmpty(orders)}">
+        <div class="card" th:each="order : ${orders}">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid #f0f0f0">
+                <div>
+                    <span style="color:#999;font-size:13px">订单号: </span>
+                    <a th:href="@{/orders/{id}(id=${order.id})}" th:text="${order.id}" style="font-weight:600">#1</a>
+                    <span style="color:#999;font-size:13px;margin-left:12px" th:text="${#temporals.format(order.createTime, 'yyyy-MM-dd HH:mm')}">2026-01-01</span>
+                </div>
+                <span class="status-badge" th:classappend="'status-' + ${order.status.name()}" th:text="${order.status.name()}">PENDING</span>
+            </div>
+            <div th:each="item : ${order.items}" style="display:flex;justify-content:space-between;padding:4px 0;font-size:14px">
+                <span th:text="${item.product.name}">商品</span>
+                <span>x<span th:text="${item.quantity}">1</span> | <span th:text="'¥' + ${#numbers.formatDecimal(item.price * item.quantity, 1, 2)}">¥0.00</span></span>
+            </div>
+            <div style="text-align:right;margin-top:12px;padding-top:12px;border-top:1px solid #f0f0f0">
+                <span style="font-size:16px">总计: <span style="color:#ff4d4f;font-weight:700;font-size:20px" th:text="'¥' + ${#numbers.formatDecimal(order.totalAmount, 1, 2)}">¥0.00</span></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="card" th:if="${#lists.isEmpty(orders)}" style="text-align:center;padding:60px">
+        <p style="color:#999;font-size:16px">暂无订单</p>
+        <a href="/products" class="btn btn-primary" style="margin-top:16px">去购物</a>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
